@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/Teja-swaroop141/python-demo.git'
+            }
+        }
+
+        stage('Install Python') {
+            steps {
+                sh 'python --version'
+            }
+        }
+
+        stage('Run Python App') {
+            steps {
+                sh 'python app.py'
+            }
+        }
+    }
+}
